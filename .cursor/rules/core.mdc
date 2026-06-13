@@ -1,0 +1,8 @@
+---
+description: Core project conventions
+alwaysApply: true
+---
+- Python 3.11+, type hints on every function.
+- Every module ships with unit tests in tests/.
+- No secrets in code; load from .env.
+- Small, pure functions; document assumptions inline.

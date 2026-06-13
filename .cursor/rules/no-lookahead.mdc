@@ -1,0 +1,9 @@
+---
+description: Apply when writing detection, labeling, backtest, model, or feature code
+globs: ["detection/**", "labeling/**", "backtest/**", "models/**"]
+alwaysApply: false
+---
+CRITICAL: No feature or label may use data from any bar later than the decision bar.
+- Backtests iterate causally — never use future bars to compute a signal.
+- Every backtest/feature function ships with a test asserting no look-ahead.
+- When unsure, lag the feature and document the lag explicitly.
