@@ -61,8 +61,15 @@ def test_unknown_source_raises() -> None:
         load_bars(source="bloomberg")  # type: ignore[arg-type]
 
 
-def test_kite_stub_raises_not_implemented() -> None:
-    from data.load_data import load_bars
+def test_kite_missing_token_raises_environment_error() -> None:
+    """Kite source raises EnvironmentError (not NotImplementedError) when creds absent."""
+    import os
+    from unittest.mock import patch
 
-    with pytest.raises(NotImplementedError):
-        load_bars(source="kite")
+    # Ensure no token leaks from the real .env during CI.
+    with patch.dict(os.environ, {"KITE_API_KEY": "dummy"}, clear=False):
+        os.environ.pop("KITE_ACCESS_TOKEN", None)
+        with patch("dotenv.load_dotenv"):
+            from data.load_data import load_bars
+            with pytest.raises(EnvironmentError, match="KITE_ACCESS_TOKEN"):
+                load_bars(source="kite")

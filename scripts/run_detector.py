@@ -24,9 +24,10 @@ import pandas as pd
 from data.load_data import load_bars
 from detection.double_top import DEFAULT_PARAMS, detect
 
-SYMBOL = "^NSEBANK"
-INTERVAL = "1d"
-PERIOD = "5y"
+SOURCE   = "kite"
+SYMBOL   = "NIFTY BANK"
+INTERVAL = "5minute"
+PERIOD   = "5y"
 OUTPUT_PNG = Path(__file__).resolve().parent.parent / "detections.png"
 
 # Slightly relaxed params to confirm the mechanism fires on real data.
@@ -110,8 +111,8 @@ def _plot(df: pd.DataFrame, signals: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    print(f"Loading bars: symbol={SYMBOL!r}  interval={INTERVAL!r}  period={PERIOD!r}")
-    df = load_bars(symbol=SYMBOL, interval=INTERVAL, period=PERIOD)
+    print(f"Loading bars: source={SOURCE!r}  symbol={SYMBOL!r}  interval={INTERVAL!r}  period={PERIOD!r}")
+    df = load_bars(symbol=SYMBOL, interval=INTERVAL, period=PERIOD, source=SOURCE)
     print(f"Loaded {len(df)} bars  ({df['timestamp'].iloc[0].date()} to {df['timestamp'].iloc[-1].date()})")
 
     print(f"Running detector with params: {RUN_PARAMS}")

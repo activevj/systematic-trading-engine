@@ -28,8 +28,9 @@ from detection.double_top import detect
 from labeling.triple_barrier import label_setups
 from backtest.baseline import run_backtest
 
-SYMBOL   = "^NSEBANK"
-INTERVAL = "1d"
+SOURCE   = "kite"
+SYMBOL   = "NIFTY BANK"
+INTERVAL = "5minute"
 PERIOD   = "5y"
 OUTPUT_PNG = Path(__file__).resolve().parent.parent / "equity_curve.png"
 
@@ -81,7 +82,7 @@ def _print_metrics(label: str, m: dict) -> None:
 
 def _print_table(result: dict) -> None:
     print("\n" + "=" * 46)
-    print("  BASELINE BACKTEST RESULTS  —  ^NSEBANK 1d 5y")
+    print(f"  BASELINE BACKTEST RESULTS  --  {SYMBOL} {INTERVAL} {PERIOD}")
     print("  Detection: tight defaults | Cost: 10 bps RT")
     print("=" * 46)
     _print_metrics("OVERALL", result["overall"])
@@ -121,8 +122,8 @@ def _plot_equity(equity: pd.Series) -> None:
 
 
 def main() -> None:
-    print(f"Loading bars: {SYMBOL}  {INTERVAL}  {PERIOD}")
-    bars = load_bars(symbol=SYMBOL, interval=INTERVAL, period=PERIOD)
+    print(f"Loading bars: source={SOURCE!r}  symbol={SYMBOL!r}  interval={INTERVAL!r}  period={PERIOD!r}")
+    bars = load_bars(symbol=SYMBOL, interval=INTERVAL, period=PERIOD, source=SOURCE)
     print(f"Loaded {len(bars)} bars")
 
     detections = detect(bars, DETECT_PARAMS)
